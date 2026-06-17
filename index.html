@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minimarket Express - Tienda en Línea</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="client-body">
+
+    <header class="client-navbar">
+        <div class="nav-container">
+            <h1 class="logo"><i class="fa-solid fa-shop"></i> Minimarket <span class="text-orange">Express</span></h1>
+            
+            <div class="nav-actions">
+                <div id="client-auth-status">
+                    <button id="btn-open-auth" class="btn-nav-action"><i class="fa-solid fa-user"></i> Iniciar Sesión</button>
+                </div>
+
+                <button id="btn-open-cart" class="btn-nav-action btn-cart-trigger">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span id="cart-count" class="cart-badge">0</span>
+                </button>
+
+                <a href="admin.html" class="btn-admin-nav"><i class="fa-solid fa-user-gear"></i> Admin</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="client-container">
+        <section class="search-section">
+            <h2>Tu Supermercado al Alcance de un Clic</h2>
+            <p>Regístrate, añade tus productos favoritos y compra al instante.</p>
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="search-input" placeholder="¿Qué deseas buscar hoy?">
+            </div>
+        </section>
+
+        <section class="products-grid" id="products-container">
+            <div class="loading-status">
+                <i class="fa-solid fa-circle-notch fa-spin"></i> Preparando el catálogo...
+            </div>
+        </section>
+    </main>
+
+    <div class="modal-overlay" id="auth-modal" style="display: none;">
+        <div class="modal-card">
+            <button class="modal-close" id="btn-close-auth">&times;</button>
+            
+            <div class="modal-tabs">
+                <button class="tab-btn active" id="tab-login-btn">Iniciar Sesión</button>
+                <button class="tab-btn" id="tab-register-btn">Crear Cuenta</button>
+            </div>
+
+            <form id="client-login-form" class="auth-tab-content">
+                <div class="form-group">
+                    <label>Correo Electrónico</label>
+                    <input type="email" id="client-email" required placeholder="tu@correo.com">
+                </div>
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <input type="password" id="client-password" required placeholder="******">
+                </div>
+                <button type="submit" class="btn-orange-submit">Ingresar a mi Cuenta</button>
+            </form>
+
+            <form id="client-register-form" class="auth-tab-content" style="display: none;">
+                <div class="form-group">
+                    <label>Nombre Completo</label>
+                    <input type="text" id="reg-name" required placeholder="Ej. Juan Pérez">
+                </div>
+                <div class="form-group">
+                    <label>Correo Electrónico</label>
+                    <input type="email" id="reg-email" required placeholder="juan@correo.com">
+                </div>
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <input type="password" id="reg-password" required placeholder="Mínimo 6 caracteres">
+                </div>
+                <button type="submit" class="btn-orange-submit">Registrarme Gratis</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="drawer-header">
+            <h3><i class="fa-solid fa-cart-shopping text-orange"></i> Tu Carrito</h3>
+            <button class="drawer-close" id="btn-close-cart">&times;</button>
+        </div>
+        
+        <div class="drawer-content" id="cart-items-container">
+            <div class="empty-cart-message">
+                <i class="fa-solid fa-basket-shopping"></i>
+                <p>El carrito está vacío.</p>
+            </div>
+        </div>
+
+        <div class="drawer-footer">
+            <div class="cart-total-row">
+                <span>Total estimado:</span>
+                <span id="cart-total-display">Bs. 0.00</span>
+            </div>
+            <button id="btn-checkout" class="btn-checkout-disabled" disabled>
+                <i class="fa-solid fa-bag-shopping"></i> Finalizar Compra
+            </button>
+            <p class="checkout-note" id="checkout-warn-message">Debes iniciar sesión para comprar.</p>
+        </div>
+    </div>
+
+    <footer class="client-footer">
+        <p>&copy; 2026 Minimarket Express - Proyecto de Ingeniería de Software</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js" type="module"></script>
+    <script src="cliente.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minimarket Express - Panel Admin</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="admin-body">
+
+    <div class="login-wrapper" id="login-container">
+        <div class="login-box">
+            <div class="login-logo">
+                <h2><i class="fa-solid fa-lock text-blue"></i> Admin<span class="text-blue">LTE</span></h2>
+                <p>Gestión de Inventario</p>
+            </div>
+            <form id="login-form">
+                <div class="form-group-login">
+                    <label for="login-email">Correo Electrónico</label>
+                    <div class="input-icon-wrapper">
+                        <i class="fa-solid fa-envelope"></i>
+                        <input type="email" id="login-email" required placeholder="admin@minimarket.com">
+                    </div>
+                </div>
+                <div class="form-group-login">
+                    <label for="login-password">Contraseña</label>
+                    <div class="input-icon-wrapper">
+                        <i class="fa-solid fa-key"></i>
+                        <input type="password" id="login-password" required placeholder="******">
+                    </div>
+                </div>
+                <button type="submit" class="btn-login">Ingresar al Sistema</button>
+            </form>
+            <div class="login-footer-links">
+                <a href="index.html"><i class="fa-solid fa-arrow-left"></i> Volver al Catálogo Público</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-sidebar-container style-admin-panel" id="admin-dashboard" style="display: none;">
+        
+        <aside class="main-sidebar">
+            <div class="brand-link">
+                <i class="fa-solid fa-gauge-high"></i>
+                <span class="brand-text">MINIMARKET ADMIN</span>
+            </div>
+            <div class="user-panel">
+                <div class="user-icon">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+                <div class="user-info">
+                    <p id="user-display-email">Administrador</p>
+                    <span class="status-online"><i class="fa-solid fa-circle"></i> En Línea</span>
+                </div>
+            </div>
+            <nav class="sidebar-menu">
+                <ul>
+                    <li class="active"><a href="#"><i class="fa-solid fa-box"></i> <span>Inventario CRUD</span></a></li>
+                    <li><a href="index.html"><i class="fa-solid fa-eye"></i> <span>Ver Vista Cliente</span></a></li>
+                    <li><a href="#" id="btn-logout"><i class="fa-solid fa-power-off"></i> <span>Cerrar Sesión</span></a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <div class="content-wrapper">
+            <header class="main-header">
+                <div class="header-title">
+                    <h3>Panel de Control <small>Gestión de Productos</small></h3>
+                </div>
+            </header>
+
+            <main class="content-body-grid">
+                
+                <section class="admin-card card-blue-top">
+                    <div class="card-header">
+                        <h3 id="form-title"><i class="fa-solid fa-plus"></i> Registrar Producto</h3>
+                    </div>
+                    <div class="card-body">
+                        <form id="product-form">
+                            <input type="hidden" id="product-id">
+                            
+                            <div class="form-group">
+                                <label for="prod-code">Código de Barras</label>
+                                <input type="text" id="prod-code" required placeholder="Ej. 74010055">
+                            </div>
+                            <div class="form-group">
+                                <label for="prod-name">Nombre del Producto</label>
+                                <input type="text" id="prod-name" required placeholder="Ej. Leche Pil 1L">
+                            </div>
+                            <div class="form-group">
+                                <label for="prod-price">Precio (Bs.)</label>
+                                <input type="number" id="prod-price" step="0.01" required placeholder="0.00">
+                            </div>
+                            <div class="form-group">
+                                <label for="prod-stock">Stock Inicial</label>
+                                <input type="number" id="prod-stock" required placeholder="0">
+                            </div>
+                            <div class="form-buttons">
+                                <button type="submit" class="btn-save" id="btn-submit-form">Guardar Producto</button>
+                                <button type="button" class="btn-cancel id-hide" id="btn-cancel-edit" style="display: none;">Cancelar</button>
+                            </div>
+                            <div class="form-group">
+                             <label for="prod-image"><i class="fa-solid fa-image"></i> URL de la Imagen (Enlace)</label>
+                             <input type="url" id="prod-image" placeholder="https://ejemplo.com/imagen.jpg">
+                                 <small style="color: #666; display: block; margin-top: 0.2rem;">Puedes buscar una foto en Google Imágenes, hacer clic derecho y seleccionar "Copiar dirección de imagen".</small>
+                                </div>
+                            
+                        </form>
+                    </div>
+                </section>
+
+                <section class="admin-card card-table">
+                    <div class="card-header">
+                        <h3><i class="fa-solid fa-list"></i> Inventario en Tiempo Real</h3>
+                    </div>
+                    <div class="card-body-table">
+                        <table class="products-table">
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Producto</th>
+                                    <th>Precio</th>
+                                    <th>Stock</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-body-products">
+                                </tbody>
+                        </table>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js" type="module"></script>
+    <script src="admin.js" type="module"></script>
+</body>
+</html>
